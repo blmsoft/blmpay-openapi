@@ -7,7 +7,8 @@ info:
     API v2 uses HMAC-SHA256 request signing with timestamp and nonce replay protection.
     Website/App credentials remain restricted to their configured integration domain as a secondary control.
 
-    API v1 is legacy and is scheduled to be retired on 15 November 2026 at 23:59 EAT.
+    API v1 is legacy and is scheduled to be retired on 10 December 2026 at 23:59 EAT. No further extensions.
+    Approved dynamic outbound IP credentials require HMAC and the approved HTTPS X-BLMPay-Origin; collection:read and collection:create only. Payouts, recipient lookup, USDT and account-wide webhook management are prohibited; withdraw through the dashboard.
 servers:
   - url: https://pay.blmtec.co.tz/api/v2
 security:
