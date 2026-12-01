@@ -1,6 +1,6 @@
 # BLMPay OpenAPI
 
-> **API V1 deprecation notice:** BLMPay API v1 is legacy and is scheduled to be retired on **15 November 2026 at 23:59 EAT**. New integrations must use **API v2 HMAC**.
+> **API V1 deprecation notice:** BLMPay API v1 is legacy and is scheduled to be retired on **10 December 2026 at 23:59 EAT (final deadline; no further extensions)**. New integrations must use **API v2 HMAC**.
 
 Official OpenAPI 3.1 specifications for BLMPay API v2 and legacy v1.
 
@@ -11,7 +11,7 @@ This repository is the public source of truth for BLMPay developer-facing endpoi
 - `blmpay-v2.yaml` — current BLMPay API v2 OpenAPI 3.1 document.
 - V2 Base URL: `https://pay.blmtec.co.tz/api/v2`
 - V2 authentication: HMAC-SHA256 using public API key + HMAC secret + timestamp + nonce + SHA-256 body hash.
-- `blmpay-v1.yaml` — legacy API v1 document retained only for migration until **15 November 2026 at 23:59 EAT**.
+- `blmpay-v1.yaml` — legacy API v1 document retained only for migration until **10 December 2026 at 23:59 EAT (final deadline; no further extensions)**.
 
 New integrations must use v2.
 ## Domain-bound API keys
@@ -37,3 +37,9 @@ SDKs:
 - MCP: https://github.com/blmsoft/blmpay-mcp
 
 Powered by BLMSoft.
+
+## Static and Dynamic Outbound IP (API v2)
+
+Choose Static Outbound IP for a fixed server IP, or Dynamic Outbound IP for serverless backends such as Supabase Edge Functions and Lovable integrations. Dynamic access must be enabled by BLMPay administration and individually approved by a Super Admin. It requires an approved HTTPS integration origin and HMAC credentials. Only collection:read and collection:create are permitted; payouts, recipient lookup, USDT and account-wide webhook changes are prohibited. Withdraw funds through the BLMPay dashboard. Never put the HMAC secret in frontend code, an APK or IPA. The API server enforces these restrictions; an SDK cannot grant additional scopes.
+
+Send Authorization: BLMPay-HMAC <public_key> and the timestamp, nonce, signature and configured X-BLMPay-Origin headers over HTTPS. Do not follow redirects for signed requests: sign the exact transmitted path, query and raw UTF-8 body. If hmac_required occurs despite sending Authorization, check reverse proxy / Apache / PHP header forwarding; never switch to Bearer or disable TLS verification to work around it.
