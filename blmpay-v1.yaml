@@ -3,7 +3,7 @@ info:
   title: BLMPay REST API
   version: 1.1.0
   description: |
-    DEPRECATED: BLMPay API v1 is legacy and is scheduled to be retired on 10 December 2026 at 23:59 EAT. Migrate to API v2 HMAC before this date. No further extensions.
+    ARCHIVED: BLMPay API v1 was retired on 10 December 2026 at 23:59 EAT. This specification is retained for historical reference. Use API v2 with HMAC signing.
 
     Official BLMPay merchant API v1 for collections, payouts, payment links, invoices, webhooks and USDT.
 
