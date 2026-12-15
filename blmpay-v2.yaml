@@ -7,8 +7,11 @@ info:
     API v2 uses HMAC-SHA256 request signing with timestamp and nonce replay protection.
     Website/App credentials remain restricted to their configured integration domain as a secondary control.
 
-    API v1 is legacy and is scheduled to be retired on 10 December 2026 at 23:59 EAT. No further extensions.
-    Approved dynamic outbound IP credentials require HMAC and the approved HTTPS X-BLMPay-Origin; collection:read and collection:create only. Payouts, recipient lookup, USDT and account-wide webhook management are prohibited; withdraw through the dashboard.
+    API v1 was retired on 10 December 2026 at 23:59 EAT. Use v2 for all integrations.
+    Approved Dynamic IP credentials require HMAC and the approved HTTPS X-BLMPay-Origin.
+    Use the collection scope approved for the operation. Do not use Dynamic IP credentials
+    for payouts, recipient lookup, USDT withdrawals or account-wide webhook administration.
+    Confirm USDT deposit eligibility with BLMPay before integrating it.
 servers:
   - url: https://pay.blmtec.co.tz/api/v2
 security:
@@ -26,6 +29,8 @@ tags:
   - name: USDT
 paths:
   /payments:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payments]
       operationId: listPayments
@@ -51,6 +56,8 @@ paths:
         '200': {$ref: '#/components/responses/Success'}
         '201': {$ref: '#/components/responses/Success'}
   /payments/{reference}:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payments]
       operationId: getPayment
@@ -60,12 +67,16 @@ paths:
         '200': {$ref: '#/components/responses/Success'}
         '404': {$ref: '#/components/responses/Error'}
   /balance:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Balance]
       operationId: getBalance
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /payment-links:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payment Links]
       operationId: listPaymentLinks
@@ -82,6 +93,8 @@ paths:
       responses:
         '201': {$ref: '#/components/responses/Success'}
   /invoices:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Invoices]
       operationId: listInvoices
@@ -98,6 +111,8 @@ paths:
       responses:
         '201': {$ref: '#/components/responses/Success'}
   /payouts:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payouts]
       operationId: listPayouts
@@ -113,6 +128,8 @@ paths:
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /payouts/{reference}:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payouts]
       operationId: getPayout
@@ -122,6 +139,8 @@ paths:
         '200': {$ref: '#/components/responses/Success'}
         '404': {$ref: '#/components/responses/Error'}
   /payouts/fee:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payouts]
       operationId: getPayoutFee
@@ -136,12 +155,16 @@ paths:
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /payouts/banks:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Payouts]
       operationId: listPayoutBanks
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /payouts/name-lookup:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     post:
       tags: [Payouts]
       operationId: payoutNameLookup
@@ -153,6 +176,8 @@ paths:
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /payouts/send:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     post:
       tags: [Payouts]
       operationId: createPayout
@@ -167,6 +192,8 @@ paths:
         '200': {$ref: '#/components/responses/Success'}
         '201': {$ref: '#/components/responses/Success'}
   /webhooks:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [Webhooks]
       operationId: listWebhooks
@@ -183,6 +210,8 @@ paths:
       responses:
         '201': {$ref: '#/components/responses/Success'}
   /webhooks/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     delete:
       tags: [Webhooks]
       operationId: deleteWebhook
@@ -194,6 +223,8 @@ paths:
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /usdt/activate:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     post:
       tags: [USDT]
       operationId: activateUsdt
@@ -201,12 +232,16 @@ paths:
         '200': {$ref: '#/components/responses/Success'}
         '201': {$ref: '#/components/responses/Success'}
   /usdt/address:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [USDT]
       operationId: getUsdtAddress
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /usdt/transfers:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     get:
       tags: [USDT]
       operationId: listUsdtTransfers
@@ -220,6 +255,8 @@ paths:
       responses:
         '200': {$ref: '#/components/responses/Success'}
   /usdt/withdrawals/quote:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     post:
       tags: [USDT]
       operationId: quoteUsdtWithdrawal
@@ -238,6 +275,8 @@ paths:
       responses:
         '201': {$ref: '#/components/responses/Success'}
   /usdt/withdrawals:
+    parameters:
+      - {$ref: '#/components/parameters/IntegrationOrigin'}
     post:
       tags: [USDT]
       operationId: confirmUsdtWithdrawal
@@ -275,6 +314,19 @@ components:
       name: X-BLMPay-Signature
       description: "Lowercase hex HMAC-SHA256 of METHOD\nREQUEST_TARGET\nTIMESTAMP\nNONCE\nSHA256(raw_body)."
   parameters:
+    IntegrationOrigin:
+      name: X-BLMPay-Origin
+      in: header
+      required: false
+      description: >-
+        Send the approved HTTPS integration URL on every Dynamic IP request and on
+        domain-bound server-to-server requests without a usable Origin or Referer header.
+        This does not replace HMAC signing. A missing or mismatched origin can cause a 403.
+      schema:
+        type: string
+        format: uri
+        pattern: '^https://'
+      example: https://example.com
     Reference:
       name: reference
       in: path
@@ -292,7 +344,14 @@ components:
       name: Idempotency-Key
       in: header
       required: false
-      schema: {type: string, minLength: 8, maxLength: 30}
+      description: >-
+        Send a unique key for each new payment and reuse it only when retrying the exact
+        same request. Omission is supported as a compatibility fallback, not recommended.
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 30
+        pattern: '^[A-Za-z0-9._:-]+$'
     IdempotencyKeyRequired:
       name: Idempotency-Key
       in: header
